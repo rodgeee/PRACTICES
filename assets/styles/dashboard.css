@@ -1,0 +1,44 @@
+/* Dashboard local styles to ensure visible styling even without Tailwind */
+:root{--brand:#0077FF;--text:#1A1A1A;--text-muted:#666666;--card:#F8F9FB;--border:#E5E7EB;--shadow-card:0 8px 24px rgba(0,0,0,0.06)}
+
+html,body{font-family:"Lucida Sans Unicode",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+
+/* Minimal utility mappings used by the dashboard markup */
+.text-text{color:var(--text)}
+.text-textMuted{color:var(--text-muted)}
+.text-brand{color:var(--brand)}
+.bg-card{background-color:var(--card)}
+.bg-card\/50{background-color:rgba(248,249,251,.5)}
+.bg-white{background-color:#fff}
+.border-border{border-color:var(--border)}
+.shadow-card{box-shadow:var(--shadow-card)}
+.rounded-xl{border-radius:.75rem}
+.rounded-lg{border-radius:.5rem}
+
+/* Common interactive states used via class names */
+.group:hover .group-hover\:text-brand{color:var(--brand)}
+.hover\:text-brand:hover{color:var(--brand)}
+.hover\:border-brand:hover{border-color:var(--brand)}
+.bg-brand{background-color:var(--brand)}
+.focus\:ring-brand:focus{outline:2px solid var(--brand);outline-offset:1px}
+.focus\:border-brand:focus{border-color:var(--brand)}
+
+/* Sidebar current link highlight based on aria-current attribute */
+a[aria-current="page"]{background-color:#E8F2FF;color:var(--brand);border-left:4px solid var(--brand)}
+
+/* Dashboard filters: ensure selects are readable (avoid dark backgrounds) */
+main select{
+  background-color:#ffffff;
+  color:var(--text);
+  border:1px solid var(--border);
+}
+main select:focus{outline:2px solid var(--brand); outline-offset:1px; border-color:var(--brand)}
+
+/* Ensure dropdown menus (UA shadow DOM) follow light theme where supported */
+main select, main select option{
+  background-color:#ffffff;
+  color:#111111;
+}
+
+/* Remove default dark appearance on some browsers */
+main select{-webkit-appearance:none; appearance:none; background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8"><path fill="%230077FF" d="M6 8L0 0h12z"/></svg>'); background-repeat:no-repeat; background-position:right 10px center; padding-right:28px}

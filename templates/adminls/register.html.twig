@@ -1,0 +1,198 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Create Admin Account • Shoes R' Us{% endblock %}
+
+{% block stylesheets %}
+  <link rel="stylesheet" href="{{ asset('styles/adminls.css') }}">
+  {# No external fonts; using Lucida Sans Unicode only #}
+{% endblock %}
+
+{% block body %}
+<div class="adminls-container">
+  <div class="adminls-card">
+    <!-- Left Panel - Brand Section -->
+    <div class="adminls-left">
+      <div class="content">
+        <img src="{{ asset('img/shoes-r-us-logo.png') }}" alt="Shoes R' Us" class="logo">
+        <h1>Welcome to the team</h1>
+        <p>Create your admin account to manage products, releases, and orders efficiently.</p>
+      </div>
+      <div class="footnote">© {{ "now"|date('Y') }} Shoes R' Us. All rights reserved.</div>
+    </div>
+
+    <!-- Right Panel - Form Section -->
+    <div class="adminls-right">
+      <div class="brand">
+        <img src="{{ asset('img/shoes-r-us-logo.png') }}" alt="Shoes R' Us" class="brand-logo">
+        <div class="brand-text">
+          <h1>Shoes R' Us</h1>
+          <p>Admin</p>
+        </div>
+      </div>
+
+      <h2 class="title">Create Admin Account</h2>
+      
+      {% if error %}
+        <div style="background: #fee; color: #c33; padding: 12px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #fcc;">
+          {{ error }}
+        </div>
+      {% endif %}
+      
+      {% for message in app.flashes('success') %}
+        <div style="background: #efe; color: #363; padding: 12px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #cfc;">
+          {{ message }}
+        </div>
+      {% endfor %}
+      
+      <form method="post" action="{{ path('adminls_register') }}" class="adminls-form" data-turbo="false">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('submit') }}" data-controller="csrf-protection">
+        <div class="adminls-field">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" class="adminls-input" placeholder="Your Full Name" value="{{ formData.fullName }}" required>
+        </div>
+        
+        <div class="adminls-field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" class="adminls-input" placeholder="you@example.com" value="{{ formData.email }}" required inputmode="email" autocomplete="email">
+        </div>
+        
+        <div class="adminls-field">
+          <label for="password">Password</label>
+          <div style="position:relative;">
+            <input type="password" id="password" name="password" class="adminls-input" placeholder="••••••••" value="{{ formData.password }}" required minlength="8" autocomplete="new-password" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}" style="padding-right:44px;">
+            <button type="button" id="togglePassword" class="adminls-button" aria-label="Show password" title="Show password" style="position:absolute; right:8px; top:0; bottom:0; margin:auto 0; padding:0; width:36px; height:100%; display:inline-flex; align-items:center; justify-content:center; background:transparent; color:#666; border:none; border-radius:8px; cursor:pointer;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 18 18"/><path d="M10.58 10.58a2 2 0 1 0 2.83 2.83"/><path d="M16.68 16.68A9.86 9.86 0 0 1 12 20c-7 0-11-8-11-8a18.5 18.5 0 0 1 5.06-5.94"/><path d="M14.12 5.1A9.77 9.77 0 0 1 12 4c-7 0-11 8-11 8a18.43 18.43 0 0 0 5.63 6.19"/></svg>
+            </button>
+          </div>
+          <div id="passwordChecklistContainer" style="display:none; opacity:0; transform:translateY(-4px); transition:opacity 150ms ease, transform 150ms ease; margin-top:8px;">
+            <div style="font-size:13px; color:#444; margin-bottom:6px;">Password must have:</div>
+            <ul id="passwordChecklist" style="list-style:none; padding-left:0; margin:0; font-size:13px; color:#666; display:grid; gap:4px;">
+              <li data-criterion="length"><span data-indicator>•</span> at least 8 characters</li>
+              <li data-criterion="lower"><span data-indicator>•</span> a lowercase letter</li>
+              <li data-criterion="upper"><span data-indicator>•</span> an uppercase letter</li>
+              <li data-criterion="number"><span data-indicator>•</span> a number</li>
+              <li data-criterion="symbol"><span data-indicator>•</span> a symbol (e.g., ! @ # $ % _)</li>
+              <li data-criterion="match"><span data-indicator>•</span> passwords match</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="adminls-field">
+          <label for="confirmPassword">Confirm Password</label>
+          <div style="position:relative;">
+            <input type="password" id="confirmPassword" name="confirmPassword" class="adminls-input" placeholder="••••••••" value="{{ formData.confirmPassword }}" required minlength="8" autocomplete="new-password" style="padding-right:44px;">
+            <button type="button" id="toggleConfirmPassword" class="adminls-button" aria-label="Show password" title="Show password" style="position:absolute; right:8px; top:0; bottom:0; margin:auto 0; padding:0; width:36px; height:100%; display:inline-flex; align-items:center; justify-content:center; background:transparent; color:#666; border:none; border-radius:8px; cursor:pointer;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 18 18"/><path d="M10.58 10.58a2 2 0 1 0 2.83 2.83"/><path d="M16.68 16.68A9.86 9.86 0 0 1 12 20c-7 0-11-8-11-8a18.5 18.5 0 0 1 5.06-5.94"/><path d="M14.12 5.1A9.77 9.77 0 0 1 12 4c-7 0-11 8-11 8a18.43 18.43 0 0 0 5.63 6.19"/></svg>
+            </button>
+          </div>
+        </div>
+        
+        <button type="submit" class="adminls-button">Create Account</button>
+      </form>
+
+      <p style="margin-top: 24px; text-align: center; font-size: 14px; color: #666;">Already have an account? <a href="{{ path('adminls_login') }}" style="color: #0077FF; text-decoration: none; font-weight: 600;" data-turbo="false">Login</a></p>
+    </div>
+  </div>
+</div>
+<script>
+  (function(){
+    const pwd = document.getElementById('password');
+    const cpw = document.getElementById('confirmPassword');
+    const toggle = document.getElementById('togglePassword');
+    const toggle2 = document.getElementById('toggleConfirmPassword');
+    const list = document.getElementById('passwordChecklist');
+    const listContainer = document.getElementById('passwordChecklistContainer');
+    if (!pwd || !cpw || !list) return;
+
+    const criteria = {
+      length: v => v.length >= 8,
+      lower: v => /[a-z]/.test(v),
+      upper: v => /[A-Z]/.test(v),
+      number: v => /\d/.test(v),
+      symbol: v => /[^A-Za-z0-9]/.test(v),
+      match: () => pwd.value.length > 0 && pwd.value === cpw.value,
+    };
+
+    function updateChecklist(){
+      const value = pwd.value;
+      const status = {
+        length: criteria.length(value),
+        lower: criteria.lower(value),
+        upper: criteria.upper(value),
+        number: criteria.number(value),
+        symbol: criteria.symbol(value),
+        match: criteria.match(),
+      };
+      list.querySelectorAll('li').forEach(li => {
+        const key = li.getAttribute('data-criterion');
+        const ok = !!status[key];
+        li.style.color = ok ? '#15803d' : '#666';
+        const indicator = li.querySelector('[data-indicator]');
+        if (indicator) indicator.textContent = ok ? '✓' : '•';
+      });
+      // Provide custom validity message instead of generic browser message
+      const unmet = Object.entries(status).filter(([k, v]) => !v && k !== 'match').map(([k]) => k);
+      let message = '';
+      if (unmet.length > 0) {
+        const parts = [];
+        if (unmet.includes('length')) parts.push('at least 8 characters');
+        if (unmet.includes('lower')) parts.push('a lowercase letter');
+        if (unmet.includes('upper')) parts.push('an uppercase letter');
+        if (unmet.includes('number')) parts.push('a number');
+        if (unmet.includes('symbol')) parts.push('a symbol');
+        message = 'Password must include: ' + parts.join(', ') + '.';
+      } else if (!status.match && cpw.value.length > 0) {
+        message = 'Passwords do not match.';
+      }
+      pwd.setCustomValidity(message);
+      // Also reflect mismatch on confirm field
+      cpw.setCustomValidity(status.match || cpw.value.length === 0 ? '' : 'Passwords do not match.');
+    }
+
+    pwd.addEventListener('input', updateChecklist);
+    cpw.addEventListener('input', updateChecklist);
+    updateChecklist();
+
+    function showChecklist(){
+      if (!listContainer) return;
+      listContainer.style.display = 'block';
+      requestAnimationFrame(() => {
+        listContainer.style.opacity = '1';
+        listContainer.style.transform = 'translateY(0)';
+      });
+    }
+
+    function hideChecklist(){
+      if (!listContainer) return;
+      listContainer.style.opacity = '0';
+      listContainer.style.transform = 'translateY(-4px)';
+      setTimeout(() => { if (document.activeElement !== pwd && !pwd.value) listContainer.style.display = 'none'; }, 150);
+    }
+
+    pwd.addEventListener('focus', showChecklist);
+    pwd.addEventListener('blur', hideChecklist);
+    // Also roll up when clicking outside the field and the list
+    document.addEventListener('click', (e) => {
+      if (!pwd.contains(e.target) && !listContainer.contains(e.target) && !pwd.matches(':focus') && !pwd.value) {
+        hideChecklist();
+      }
+    });
+    if (pwd.value) showChecklist();
+
+    function toggleInputType(input, btn){
+      if (!input || !btn) return;
+      const isHidden = input.getAttribute('type') === 'password';
+      // Eye-off means currently hidden. Clicking should show.
+      input.setAttribute('type', isHidden ? 'text' : 'password');
+      btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      btn.setAttribute('title', isHidden ? 'Hide password' : 'Show password');
+      // swap icon: show eye when visible, eye-off when hidden
+      btn.innerHTML = isHidden
+        ? '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><circle cx="12" cy="12" r="3"></circle></svg>'
+        : '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 18 18"/><path d="M10.58 10.58a2 2 0 1 0 2.83 2.83"/><path d="M16.68 16.68A9.86 9.86 0 0 1 12 20c-7 0-11-8-11-8a18.5 18.5 0 0 1 5.06-5.94"/><path d="M14.12 5.1A9.77 9.77 0 0 1 12 4c-7 0-11 8-11 8a18.43 18.43 0 0 0 5.63 6.19"/></svg>';
+    }
+    toggle?.addEventListener('click', () => toggleInputType(pwd, toggle));
+    toggle2?.addEventListener('click', () => toggleInputType(cpw, toggle2));
+  })();
+</script>
+{% endblock %}

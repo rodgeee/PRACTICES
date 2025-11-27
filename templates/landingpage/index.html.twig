@@ -1,0 +1,146 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Landing Page • Shoes R' Us{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/landingpage.css') }}">
+{% endblock %}
+
+{% block body %}
+  <div class="top-bar">FREE SHIPPING ON REGULAR ITEMS WITH MINIMUM SPEND OF ₱15,000</div>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-right"><a href="#">ACCOUNT</a><a href="#">SEARCH</a><a href="#">CART (0)</a></div>
+      <div class="nav-logo">
+        <img src="{{ asset('img/shoes-r-us-logo.png') }}" alt="Shoes R' Us"/>
+      </div>
+      <nav class="nav-left">
+        <a href="#">NEW ARRIVALS</a>
+        <a href="#">BRANDS</a>
+        <a href="#">RELEASE</a>
+        <a href="#">SALE</a>
+        <a href="#">SERVICES</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" data-controller="carousel" data-carousel-interval-value="6000">
+    <div class="slides">
+      <div class="slide" data-carousel-target="slide" style="background-image: url('{{ asset('img/hero_img_1.png') }}');"></div>
+      <div class="slide" data-carousel-target="slide" style="background-image: url('{{ asset('img/hero_img_1.png') }}');"></div>
+      <div class="slide" data-carousel-target="slide" style="background-image: url('{{ asset('img/hero_img_1.png') }}');"></div>
+    </div>
+    <div class="hero-captions">
+      <div class="hero-text" data-carousel-target="caption">
+        <p class="small">Season 2025</p>
+        <h1>Performance meets style.</h1>
+      </div>
+      <div class="hero-text" data-carousel-target="caption">
+        <p class="small">Comfort Collection</p>
+        <h1>All-day comfort, everywhere.</h1>
+      </div>
+      <div class="hero-text" data-carousel-target="caption">
+        <p class="small">Limited Drops</p>
+        <h1>Exclusive releases weekly.</h1>
+      </div>
+    </div>
+    <div class="carousel-dots">
+      <span class="dot" data-carousel-target="dot" data-action="click->carousel#go" data-index="0"></span>
+      <span class="dot" data-carousel-target="dot" data-action="click->carousel#go" data-index="1"></span>
+      <span class="dot" data-carousel-target="dot" data-action="click->carousel#go" data-index="2"></span>
+    </div>
+  </section>
+
+  <section class="featured-rail">
+    <div class="rail-header">
+      <button class="rail-tab is-active">Featured</button>
+      <button class="rail-tab">Running</button>
+      <button class="rail-tab">Lifestyle</button>
+    </div>
+    <div class="rail-body">
+      <button class="rail-nav prev" aria-label="Previous">‹</button>
+      <div class="rail-track">
+        {% for p in products %}
+          <div class="rail-item">
+            <div class="img-wrap">
+              {% if p.image %}
+                {% if p.image starts with 'http' %}
+                  <img src="{{ p.image }}" alt="{{ p.name }}"/>
+                {% else %}
+                  <img src="{{ asset(p.image) }}" alt="{{ p.name }}"/>
+                {% endif %}
+              {% else %}
+                <img src="{{ asset('img/shoes-r-us-logo.png') }}" alt="{{ p.name }}"/>
+              {% endif %}
+            </div>
+            <div class="prod-name">{{ p.name }}</div>
+            <div class="prod-price">{{ p.price ? ('₱' ~ p.price) : '—' }}</div>
+          </div>
+        {% else %}
+          <div class="rail-item">
+            <div class="img-wrap"><img src="{{ asset('img/shoes-r-us-logo.png') }}" alt="Product"/></div>
+            <div class="prod-name">No products yet</div>
+            <div class="prod-price">—</div>
+          </div>
+        {% endfor %}
+      </div>
+      <button class="rail-nav next" aria-label="Next">›</button>
+    </div>
+  </section>
+
+  <section class="brands">
+    <div class="container">
+      <h2 class="brands-title">SHOP BY BRAND</h2>
+      <div class="brands-grid">
+        <a href="#" class="brand-card" aria-label="Shop Atmos">
+          <img src="{{ asset('img/hero_img_1.png') }}" alt="Atmos">
+          <span class="brand-name">ADIDAS</span>
+        </a>
+        <a href="#" class="brand-card" aria-label="Shop New Balance">
+          <img src="{{ asset('img/hero_img_1.png') }}" alt="New Balance">
+          <span class="brand-name">NEW BALANCE</span>
+        </a>
+        <a href="#" class="brand-card" aria-label="Shop Nike">
+          <img src="{{ asset('img/hero_img_1.png') }}" alt="Nike">
+          <span class="brand-name">NIKE</span>
+        </a>
+        <a href="#" class="brand-card" aria-label="Shop Salomon">
+          <img src="{{ asset('img/hero_img_1.png') }}" alt="Salomon">
+          <span class="brand-name">SALOMON</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-columns">
+        <div>
+          <h4>Contact</h4>
+          <a href="#">Email Us</a>
+          <a href="#">Store Locator</a>
+          <a href="#">Support</a>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <a href="#">Shipping</a>
+          <a href="#">Returns</a>
+          <a href="#">Sizing</a>
+        </div>
+        <div>
+          <h4>Follow</h4>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram">◎</a>
+            <a href="#" aria-label="Twitter">◎</a>
+            <a href="#" aria-label="YouTube">◎</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">© {{ "now"|date('Y') }} Shoes R' Us</div>
+    </div>
+  </footer>
+{% endblock %}
+
+

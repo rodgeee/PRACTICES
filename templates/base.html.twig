@@ -12,6 +12,15 @@
         {% endblock %}
     </head>
     <body>
+        {# Global flash messages #}
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div style="margin:12px auto;max-width:720px;padding:12px 16px;border-radius:8px;border:1px solid {{ label == 'success' ? '#cfc' : '#fcc' }};background: {{ label == 'success' ? '#efe' : '#fee' }};color: {{ label == 'success' ? '#363' : '#c33' }};">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endfor %}
+
         {% block body %}{% endblock %}
     </body>
 </html>
